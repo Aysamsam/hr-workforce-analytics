@@ -1,0 +1,6 @@
+/// Sees every country.
+role 'Group HR'
+	modelPermission: read
+
+	annotation PBI_Id = ab83560d39a348f7a11d5144a0064de1
+

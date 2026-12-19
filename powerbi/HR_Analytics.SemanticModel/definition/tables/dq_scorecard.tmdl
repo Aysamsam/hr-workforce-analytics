@@ -1,0 +1,69 @@
+table dq_scorecard
+	lineageTag: 09415292-bbc2-4e35-8360-7d2d61999044
+
+	column rule_id
+		dataType: string
+		lineageTag: d21e89f4-36d8-4087-bca2-852e338efefe
+		summarizeBy: none
+		sourceColumn: rule_id
+
+	column dimension
+		dataType: string
+		lineageTag: b9381716-8a6f-402e-9c92-392bce2e0339
+		summarizeBy: none
+		sourceColumn: dimension
+
+	column rule
+		dataType: string
+		lineageTag: bc7dbabf-a679-445a-9520-79a0c22e9a3c
+		summarizeBy: none
+		sourceColumn: rule
+
+	column treatment
+		dataType: string
+		lineageTag: b4664a5a-235b-439f-9fb7-2f7bdf99cc11
+		summarizeBy: none
+		sourceColumn: treatment
+
+	column country_code
+		dataType: string
+		isHidden
+		lineageTag: b57e3fa5-4c33-4385-b794-56613dc79071
+		summarizeBy: none
+		sourceColumn: country_code
+
+	column records_checked
+		dataType: int64
+		lineageTag: 50262e09-f089-4590-9804-cd934fcdbd8e
+		summarizeBy: none
+		sourceColumn: records_checked
+
+	column issues_found
+		dataType: int64
+		lineageTag: 97196bd2-6b2a-452c-a6a3-2a2f94abdb4f
+		summarizeBy: none
+		sourceColumn: issues_found
+
+	column issues_fixed
+		dataType: int64
+		lineageTag: 4010887b-d4e3-4209-9d8a-b6c7d1a32214
+		summarizeBy: none
+		sourceColumn: issues_fixed
+
+	column issues_open
+		dataType: int64
+		lineageTag: e155d54a-a101-49bb-925a-ac95f9d0934c
+		summarizeBy: none
+		sourceColumn: issues_open
+
+	partition dq_scorecard = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\clean\dq_scorecard.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Columns = Table.SelectColumns(Headers, {"rule_id", "dimension", "rule", "treatment", "country_code", "records_checked", "issues_found", "issues_fixed", "issues_open"}),
+				    Typed = Table.TransformColumnTypes(Columns, {{"rule_id", type text}, {"dimension", type text}, {"rule", type text}, {"treatment", type text}, {"country_code", type text}, {"records_checked", Int64.Type}, {"issues_found", Int64.Type}, {"issues_fixed", Int64.Type}, {"issues_open", Int64.Type}}, "en-US")
+				in
+				    Typed
+

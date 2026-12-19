@@ -1,0 +1,36 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["dim_country","dim_job_family","dim_month","dim_employee","fact_employee_month","kpi_variants","dq_scorecard","dq_issue_log","forecast_base","insights","security_user_country","DataFolder"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table dim_country
+ref table dim_job_family
+ref table dim_month
+ref table dim_employee
+ref table fact_employee_month
+ref table kpi_variants
+ref table dq_scorecard
+ref table dq_issue_log
+ref table forecast_base
+ref table insights
+ref table security_user_country
+ref table forecast_year
+ref table 'Hiring level'
+ref table 'Attrition change'
+ref table _Measures
+
+ref role 'Country HR'
+ref role 'Group HR'
+
+ref cultureInfo en-US
+

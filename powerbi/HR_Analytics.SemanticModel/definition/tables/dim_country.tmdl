@@ -1,0 +1,45 @@
+table dim_country
+	lineageTag: a660ff06-f4c4-447a-ad8c-e2425b359159
+
+	column country_code
+		dataType: string
+		isHidden
+		lineageTag: c909797f-8570-492e-977e-322d73f9f201
+		summarizeBy: none
+		sourceColumn: country_code
+
+	column country
+		dataType: string
+		lineageTag: 2c4b63eb-d0bb-45c6-b908-a47492c1b518
+		summarizeBy: none
+		sourceColumn: country
+
+	column full_time_hours
+		dataType: double
+		lineageTag: 39278bbe-aacf-4fe3-aa37-b4771d9972f3
+		summarizeBy: none
+		sourceColumn: full_time_hours
+
+	column retirement_age_men
+		dataType: int64
+		lineageTag: 8fa37fc9-7a43-4d4f-a73e-ed58a080f0a0
+		summarizeBy: none
+		sourceColumn: retirement_age_men
+
+	column retirement_age_women
+		dataType: int64
+		lineageTag: ce286f9d-2144-493d-8f21-f70504f2866f
+		summarizeBy: none
+		sourceColumn: retirement_age_women
+
+	partition dim_country = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\clean\dim_country.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Columns = Table.SelectColumns(Headers, {"country_code", "country", "full_time_hours", "retirement_age_men", "retirement_age_women"}),
+				    Typed = Table.TransformColumnTypes(Columns, {{"country_code", type text}, {"country", type text}, {"full_time_hours", type number}, {"retirement_age_men", Int64.Type}, {"retirement_age_women", Int64.Type}}, "en-US")
+				in
+				    Typed
+

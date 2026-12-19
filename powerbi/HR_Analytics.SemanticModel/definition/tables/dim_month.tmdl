@@ -1,0 +1,43 @@
+table dim_month
+	lineageTag: c0c8c6aa-d547-4fd0-9488-d8f369e491c0
+
+	column month_end
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 0f1e4ff1-584b-43bf-8c35-0b96d0b4d4a5
+		summarizeBy: none
+		sourceColumn: month_end
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column month_index
+		dataType: int64
+		isHidden
+		lineageTag: e32a4913-72bb-4030-82f6-78be56ce8171
+		summarizeBy: none
+		sourceColumn: month_index
+
+	column month
+		dataType: string
+		lineageTag: f3296a93-6f2e-45ef-8992-3fb44283c3ec
+		summarizeBy: none
+		sourceColumn: month
+		sortByColumn: month_index
+
+	column year
+		dataType: int64
+		lineageTag: 48ad6afb-1119-4528-a1e6-80249bdf4850
+		summarizeBy: none
+		sourceColumn: year
+
+	partition dim_month = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\clean\dim_month.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Columns = Table.SelectColumns(Headers, {"month_end", "month_index", "month", "year"}),
+				    Typed = Table.TransformColumnTypes(Columns, {{"month_end", type date}, {"month_index", Int64.Type}, {"month", type text}, {"year", Int64.Type}}, "en-US")
+				in
+				    Typed
+

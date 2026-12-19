@@ -1,0 +1,106 @@
+﻿rule_id,dimension,rule,treatment,country_code,records_checked,issues_found,issues_fixed,issues_open
+U1,Uniqueness,Exact duplicate employee rows,Duplicate row removed,DE,1591,14,14,0
+U1,Uniqueness,Exact duplicate employee rows,Duplicate row removed,FR,748,5,5,0
+U1,Uniqueness,Exact duplicate employee rows,Duplicate row removed,PL,1033,12,12,0
+U1,Uniqueness,Exact duplicate employee rows,Duplicate row removed,ES,606,3,3,0
+U1,Uniqueness,Exact duplicate employee rows,Duplicate row removed,NL,436,4,4,0
+U2,Uniqueness,Same employee ID with conflicting values,Most recently modified row kept,DE,1591,6,6,0
+U2,Uniqueness,Same employee ID with conflicting values,Most recently modified row kept,FR,748,3,3,0
+U2,Uniqueness,Same employee ID with conflicting values,Most recently modified row kept,PL,1033,8,8,0
+U2,Uniqueness,Same employee ID with conflicting values,Most recently modified row kept,ES,606,5,5,0
+U2,Uniqueness,Same employee ID with conflicting values,Most recently modified row kept,NL,436,2,2,0
+U3,Uniqueness,Duplicate time-off records,Duplicate record removed,DE,10096,32,32,0
+U3,Uniqueness,Duplicate time-off records,Duplicate record removed,FR,4054,11,11,0
+U3,Uniqueness,Duplicate time-off records,Duplicate record removed,PL,3906,6,6,0
+U3,Uniqueness,Duplicate time-off records,Duplicate record removed,ES,3394,7,7,0
+U3,Uniqueness,Duplicate time-off records,Duplicate record removed,NL,2004,4,4,0
+C1,Completeness,Country code missing,Taken from location and legal entity,DE,1591,5,5,0
+C1,Completeness,Country code missing,Taken from location and legal entity,FR,748,3,3,0
+C1,Completeness,Country code missing,Taken from location and legal entity,PL,1033,3,3,0
+C1,Completeness,Country code missing,Taken from location and legal entity,ES,606,6,6,0
+C1,Completeness,Country code missing,Taken from location and legal entity,NL,436,3,3,0
+C2,Completeness,Manager missing,Head of org unit set as interim manager,DE,1591,32,32,0
+C2,Completeness,Manager missing,Head of org unit set as interim manager,FR,748,12,12,0
+C2,Completeness,Manager missing,Head of org unit set as interim manager,PL,1033,20,20,0
+C2,Completeness,Manager missing,Head of org unit set as interim manager,ES,606,11,11,0
+C2,Completeness,Manager missing,Head of org unit set as interim manager,NL,436,10,10,0
+C3,Completeness,FTE missing,Weekly hours / full-time hours,DE,1591,12,12,0
+C3,Completeness,FTE missing,Weekly hours / full-time hours,FR,748,4,4,0
+C3,Completeness,FTE missing,Weekly hours / full-time hours,PL,1033,8,8,0
+C3,Completeness,FTE missing,Weekly hours / full-time hours,ES,606,3,3,0
+C3,Completeness,FTE missing,Weekly hours / full-time hours,NL,436,3,3,0
+C4,Completeness,Grade missing,Latest grade in job history,DE,1591,8,8,0
+C4,Completeness,Grade missing,Latest grade in job history,FR,748,5,5,0
+C4,Completeness,Grade missing,Latest grade in job history,PL,1033,7,7,0
+C4,Completeness,Grade missing,Latest grade in job history,ES,606,4,4,0
+C4,Completeness,Grade missing,Latest grade in job history,NL,436,1,1,0
+V1,Validity,Country code not ISO 3166 alpha-2,Mapped to ISO code,DE,1591,106,106,0
+V1,Validity,Country code not ISO 3166 alpha-2,Mapped to ISO code,FR,748,55,55,0
+V1,Validity,Country code not ISO 3166 alpha-2,Mapped to ISO code,PL,1033,71,71,0
+V1,Validity,Country code not ISO 3166 alpha-2,Mapped to ISO code,ES,606,51,51,0
+V1,Validity,Country code not ISO 3166 alpha-2,Mapped to ISO code,NL,436,47,47,0
+V2,Validity,FTE outside 0-1,"Percentage converted, checked against weekly hours",DE,1591,16,16,0
+V2,Validity,FTE outside 0-1,"Percentage converted, checked against weekly hours",FR,748,11,11,0
+V2,Validity,FTE outside 0-1,"Percentage converted, checked against weekly hours",PL,1033,12,12,0
+V2,Validity,FTE outside 0-1,"Percentage converted, checked against weekly hours",ES,606,5,5,0
+V2,Validity,FTE outside 0-1,"Percentage converted, checked against weekly hours",NL,436,1,1,0
+V3,Validity,Grade not in format G01-G12,Reformatted,DE,1591,32,32,0
+V3,Validity,Grade not in format G01-G12,Reformatted,FR,748,13,13,0
+V3,Validity,Grade not in format G01-G12,Reformatted,PL,1033,23,23,0
+V3,Validity,Grade not in format G01-G12,Reformatted,ES,606,9,9,0
+V3,Validity,Grade not in format G01-G12,Reformatted,NL,436,13,13,0
+V4,Validity,Job family not in catalogue,Mapped to catalogue value,DE,1591,26,26,0
+V4,Validity,Job family not in catalogue,Mapped to catalogue value,FR,748,10,10,0
+V4,Validity,Job family not in catalogue,Mapped to catalogue value,PL,1033,21,21,0
+V4,Validity,Job family not in catalogue,Mapped to catalogue value,ES,606,8,8,0
+V4,Validity,Job family not in catalogue,Mapped to catalogue value,NL,436,5,5,0
+V5,Validity,Hire date not in ISO format,Parsed with day first,DE,1591,57,57,0
+V5,Validity,Hire date not in ISO format,Parsed with day first,FR,748,27,27,0
+V5,Validity,Hire date not in ISO format,Parsed with day first,PL,1033,41,41,0
+V5,Validity,Hire date not in ISO format,Parsed with day first,ES,606,22,22,0
+V5,Validity,Hire date not in ISO format,Parsed with day first,NL,436,13,13,0
+V6,Validity,Birth date implausible,"Open: set to unknown, local HR to confirm",DE,1591,6,0,6
+V6,Validity,Birth date implausible,"Open: set to unknown, local HR to confirm",FR,748,2,0,2
+V6,Validity,Birth date implausible,"Open: set to unknown, local HR to confirm",PL,1033,1,0,1
+V6,Validity,Birth date implausible,"Open: set to unknown, local HR to confirm",ES,606,1,0,1
+V6,Validity,Birth date implausible,"Open: set to unknown, local HR to confirm",NL,436,4,0,4
+V7,Validity,Negative absence days,"Open: record excluded, local HR to confirm",DE,10096,11,0,11
+V7,Validity,Negative absence days,"Open: record excluded, local HR to confirm",FR,4054,3,0,3
+V7,Validity,Negative absence days,"Open: record excluded, local HR to confirm",PL,3906,3,0,3
+V7,Validity,Negative absence days,"Open: record excluded, local HR to confirm",ES,3394,4,0,4
+V7,Validity,Negative absence days,"Open: record excluded, local HR to confirm",NL,2004,1,0,1
+V8,Validity,Absence longer than the working month,"Open: record excluded, local HR to confirm",DE,10096,10,0,10
+V8,Validity,Absence longer than the working month,"Open: record excluded, local HR to confirm",FR,4054,5,0,5
+V8,Validity,Absence longer than the working month,"Open: record excluded, local HR to confirm",PL,3906,4,0,4
+V8,Validity,Absence longer than the working month,"Open: record excluded, local HR to confirm",ES,3394,4,0,4
+V8,Validity,Absence longer than the working month,"Open: record excluded, local HR to confirm",NL,2004,7,0,7
+K1,Consistency,Country code contradicts location and legal entity,Location and legal entity win (2 of 3),DE,1591,5,5,0
+K1,Consistency,Country code contradicts location and legal entity,Location and legal entity win (2 of 3),FR,748,3,3,0
+K1,Consistency,Country code contradicts location and legal entity,Location and legal entity win (2 of 3),PL,1033,2,2,0
+K1,Consistency,Country code contradicts location and legal entity,Location and legal entity win (2 of 3),ES,606,2,2,0
+K1,Consistency,Country code contradicts location and legal entity,Location and legal entity win (2 of 3),NL,436,2,2,0
+K2,Consistency,Manager ID unknown or manager has left,Head of org unit set as interim manager,DE,1591,15,15,0
+K2,Consistency,Manager ID unknown or manager has left,Head of org unit set as interim manager,FR,748,9,9,0
+K2,Consistency,Manager ID unknown or manager has left,Head of org unit set as interim manager,PL,1033,9,9,0
+K2,Consistency,Manager ID unknown or manager has left,Head of org unit set as interim manager,ES,606,15,15,0
+K2,Consistency,Manager ID unknown or manager has left,Head of org unit set as interim manager,NL,436,7,7,0
+K3,Consistency,Employee is their own manager,Head of org unit set as interim manager,DE,1591,1,1,0
+K3,Consistency,Employee is their own manager,Head of org unit set as interim manager,FR,748,2,2,0
+K3,Consistency,Employee is their own manager,Head of org unit set as interim manager,PL,1033,1,1,0
+K3,Consistency,Employee is their own manager,Head of org unit set as interim manager,ES,606,3,3,0
+K3,Consistency,Employee is their own manager,Head of org unit set as interim manager,NL,436,1,1,0
+K4,Consistency,Status active although exit date has passed,Status derived from exit date,DE,1591,4,4,0
+K4,Consistency,Status active although exit date has passed,Status derived from exit date,FR,748,3,3,0
+K4,Consistency,Status active although exit date has passed,Status derived from exit date,PL,1033,7,7,0
+K4,Consistency,Status active although exit date has passed,Status derived from exit date,ES,606,4,4,0
+K4,Consistency,Status active although exit date has passed,Status derived from exit date,NL,436,6,6,0
+K5,Consistency,Exit date before hire date,Open: employee held out of reporting,DE,1591,4,0,4
+K5,Consistency,Exit date before hire date,Open: employee held out of reporting,FR,748,1,0,1
+K5,Consistency,Exit date before hire date,Open: employee held out of reporting,PL,1033,2,0,2
+K5,Consistency,Exit date before hire date,Open: employee held out of reporting,ES,606,2,0,2
+K5,Consistency,Exit date before hire date,Open: employee held out of reporting,NL,436,3,0,3
+K6,Consistency,Absence total differs from time-off records,Recalculated from time-off records,DE,1591,7,7,0
+K6,Consistency,Absence total differs from time-off records,Recalculated from time-off records,FR,748,3,3,0
+K6,Consistency,Absence total differs from time-off records,Recalculated from time-off records,PL,1033,5,5,0
+K6,Consistency,Absence total differs from time-off records,Recalculated from time-off records,ES,606,1,1,0
+K6,Consistency,Absence total differs from time-off records,Recalculated from time-off records,NL,436,2,2,0

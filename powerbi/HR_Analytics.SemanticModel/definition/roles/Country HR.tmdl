@@ -1,0 +1,12 @@
+/// Sees only the countries listed for the signed-in user in security_user_country.
+role 'Country HR'
+	modelPermission: read
+
+	tablePermission dim_country = dim_country[country_code] IN SELECTCOLUMNS(FILTER(security_user_country, security_user_country[upn] = USERPRINCIPALNAME()), "c", security_user_country[country_code])
+
+	tablePermission insights = FALSE()
+
+	tablePermission security_user_country = security_user_country[upn] = USERPRINCIPALNAME()
+
+	annotation PBI_Id = c7d08ca245c849edb02c8ca5b18ac900
+

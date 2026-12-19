@@ -1,0 +1,217 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1440.7725630767186,
+            "y": 307.53141189778228
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "22bd0f52-7a64-4005-a673-5bf2bda6a081",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1724.7725630767186,
+            "y": 357.53141189778228
+          },
+          "nodeIndex": "Attrition change",
+          "nodeLineageTag": "d726e00e-b8fe-4608-8d86-7aa036120f27",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 339.93891960535126,
+            "y": 300.5534836794161
+          },
+          "nodeIndex": "dim_country",
+          "nodeLineageTag": "a660ff06-f4c4-447a-ad8c-e2425b359159",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 629.97910516603656,
+            "y": 305.57481502541464
+          },
+          "nodeIndex": "dim_employee",
+          "nodeLineageTag": "126aff30-9f2d-46b4-bd96-4e0cd63d0270",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 629.995598883233,
+            "y": -26.800168252183767
+          },
+          "nodeIndex": "dim_job_family",
+          "nodeLineageTag": "c49b4877-179f-4e3d-8124-021a864567df",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1206.7725630767186,
+            "y": 349.94494679873543
+          },
+          "nodeIndex": "dim_month",
+          "nodeLineageTag": "c0c8c6aa-d547-4fd0-9488-d8f369e491c0",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 452.9706619446784
+          },
+          "nodeIndex": "dq_issue_log",
+          "nodeLineageTag": "f2302195-38c2-4536-99b7-5974874c7e59",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 339.93454041142763,
+            "y": 569.06282379556455
+          },
+          "nodeIndex": "dq_scorecard",
+          "nodeLineageTag": "09415292-bbc2-4e35-8360-7d2d61999044",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 919.98705052648347,
+            "y": 238.30449972798846
+          },
+          "nodeIndex": "fact_employee_month",
+          "nodeLineageTag": "0a66a545-e12d-4897-8e78-1399d6657bdc",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 340.09415897904262,
+            "y": -50
+          },
+          "nodeIndex": "forecast_base",
+          "nodeLineageTag": "5ac33f5a-dea7-4721-92c6-c36a388c1870",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2008.7725630767186,
+            "y": 393.53141189778228
+          },
+          "nodeIndex": "forecast_year",
+          "nodeLineageTag": "c5334b54-27c6-4eb0-a363-dee69ed44b75",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2292.7725630767186,
+            "y": 357.53141189778228
+          },
+          "nodeIndex": "Hiring level",
+          "nodeLineageTag": "3e5cab1e-2137-49ae-a686-d43ae1713265",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2576.7725630767186,
+            "y": 357.53141189778228
+          },
+          "nodeIndex": "insights",
+          "nodeLineageTag": "d382cad2-1d26-4575-8011-e9635d041b12",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50.069373519089368,
+            "y": -13.591274579717719
+          },
+          "nodeIndex": "kpi_variants",
+          "nodeLineageTag": "01517916-0c85-4214-8a42-421ba0147526",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2860.7725630767186,
+            "y": 393.53141189778228
+          },
+          "nodeIndex": "security_user_country",
+          "nodeLineageTag": "c90696c3-7154-4095-99db-0b4f4053db19",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

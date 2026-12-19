@@ -1,0 +1,52 @@
+table kpi_variants
+	lineageTag: 01517916-0c85-4214-8a42-421ba0147526
+
+	column kpi
+		dataType: string
+		lineageTag: 43dae00c-7613-4d4a-af1d-af2ef2fa04ba
+		summarizeBy: none
+		sourceColumn: kpi
+
+	column country_code
+		dataType: string
+		lineageTag: 09b271b0-2803-437b-a4b9-ea84c146acfa
+		summarizeBy: none
+		sourceColumn: country_code
+
+	column definition_id
+		dataType: string
+		isHidden
+		lineageTag: f1355c38-85bd-4db3-98f2-1f5fb5bed9a4
+		summarizeBy: none
+		sourceColumn: definition_id
+
+	column definition
+		dataType: string
+		lineageTag: 7415e72d-6c66-4d31-8773-4a83a3523657
+		summarizeBy: none
+		sourceColumn: definition
+
+	column rule
+		dataType: string
+		lineageTag: 36d9b834-aba5-4419-9b73-42092f47d964
+		summarizeBy: none
+		sourceColumn: rule
+
+	column value
+		dataType: double
+		isHidden
+		lineageTag: 01de67bc-195d-4603-96c7-0208abad4590
+		summarizeBy: none
+		sourceColumn: value
+
+	partition kpi_variants = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\clean\kpi_variants.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Columns = Table.SelectColumns(Headers, {"kpi", "country_code", "definition_id", "definition", "rule", "value"}),
+				    Typed = Table.TransformColumnTypes(Columns, {{"kpi", type text}, {"country_code", type text}, {"definition_id", type text}, {"definition", type text}, {"rule", type text}, {"value", type number}}, "en-US")
+				in
+				    Typed
+

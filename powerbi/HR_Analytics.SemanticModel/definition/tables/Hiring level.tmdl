@@ -1,0 +1,19 @@
+table 'Hiring level'
+	lineageTag: 3e5cab1e-2137-49ae-a686-d43ae1713265
+
+	column 'Hiring level'
+		dataType: int64
+		formatString: 0"%"
+		lineageTag: 5306539c-5646-4635-90da-5d33112e8124
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+	partition 'Hiring level' = calculated
+		mode: import
+		source = GENERATESERIES(0, 200, 10)
+

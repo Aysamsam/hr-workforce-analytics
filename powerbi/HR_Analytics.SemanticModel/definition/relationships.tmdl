@@ -1,0 +1,36 @@
+relationship rel_01
+	fromColumn: dim_employee.country_code
+	toColumn: dim_country.country_code
+
+relationship rel_02
+	fromColumn: dim_employee.job_family
+	toColumn: dim_job_family.job_family
+
+relationship rel_03
+	fromColumn: fact_employee_month.employee_id
+	toColumn: dim_employee.employee_id
+
+relationship rel_04
+	fromColumn: fact_employee_month.month_end
+	toColumn: dim_month.month_end
+
+relationship rel_05
+	fromColumn: kpi_variants.country_code
+	toColumn: dim_country.country_code
+
+relationship rel_06
+	fromColumn: dq_scorecard.country_code
+	toColumn: dim_country.country_code
+
+relationship rel_07
+	fromColumn: dq_issue_log.country_code
+	toColumn: dim_country.country_code
+
+relationship rel_08
+	fromColumn: forecast_base.country_code
+	toColumn: dim_country.country_code
+
+relationship rel_09
+	fromColumn: forecast_base.job_family
+	toColumn: dim_job_family.job_family
+

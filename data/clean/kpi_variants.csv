@@ -1,0 +1,181 @@
+﻿kpi,country_code,definition_id,definition,rule,value
+Headcount,GROUP,STD,Group standard,"Own employees (permanent, fixed-term, apprentice) employed at month-end",2963.0
+FTE,GROUP,STD,Group standard,"Contract hours / local full-time hours, month-end",2790.4
+Turnover rate,GROUP,STD,Group standard,All exits in 12 months / average month-end headcount,0.11029038624189455
+Absence rate,GROUP,STD,Group standard,Sickness and accident days / scheduled working days,0.05930098282886748
+Time in grade,GROUP,STD,Group standard,Mean years since the current grade started,3.128797232534593
+Headcount,GROUP,DE,Germany definition,Leaves out apprentices and parental leave,2927.0
+FTE,GROUP,DE,Germany definition,Leaves out parental leave,2777.6
+Turnover rate,GROUP,DE,Germany definition,Resignations only,0.07984212010149422
+Absence rate,GROUP,DE,Germany definition,Divides by calendar days,0.04110031492723637
+Time in grade,GROUP,DE,Germany definition,Years since hire,9.24458464803071
+Headcount,GROUP,FR,France definition,Adds contingent workers,3081.0
+FTE,GROUP,FR,France definition,Adds contingent workers,2902.0
+Turnover rate,GROUP,FR,France definition,(Hires + exits) / 2 / opening headcount,0.11271186440677966
+Absence rate,GROUP,FR,France definition,Adds parental and other paid leave,0.06655658075425874
+Time in grade,GROUP,FR,France definition,Median instead of mean,2.6721
+Headcount,GROUP,PL,Poland definition,Counts everyone employed at any time in the month,2989.0
+FTE,GROUP,PL,Poland definition,Counts every contract as 1.0,2963.0
+Turnover rate,GROUP,PL,Poland definition,Adds contingent assignments ending / closing headcount,0.13534566699123662
+Absence rate,GROUP,PL,Poland definition,Short-term sickness only,0.03715683270346033
+Time in grade,GROUP,PL,Poland definition,Completed full years only,2.6557543030712116
+Headcount,GROUP,ES,Spain definition,12-month average instead of month-end,2955.8333333333335
+FTE,GROUP,ES,Spain definition,Divides by 40 hours in every country,2651.325
+Turnover rate,GROUP,ES,Spain definition,Leaves out retirements and contract ends,0.09910366987992558
+Absence rate,GROUP,ES,Spain definition,Divides by a flat 220 days per head,0.0642819796498962
+Time in grade,GROUP,ES,Spain definition,Leaves out the first year in grade,3.8939517391304346
+Headcount,GROUP,NL,Netherlands definition,Leaves out contracts below 0.6 FTE,2799.0
+FTE,GROUP,NL,Netherlands definition,12-month average instead of month-end,2786.4666666666667
+Turnover rate,GROUP,NL,Netherlands definition,FTE-weighted exits / average FTE,0.11053424886953608
+Absence rate,GROUP,NL,Netherlands definition,"Leaves out accidents, ignores part-time in the denominator",0.0555962762827029
+Time in grade,GROUP,NL,Netherlands definition,Leaves out contracts below 0.6 FTE,3.1243740621650593
+Headcount,DE,STD,Group standard,"Own employees (permanent, fixed-term, apprentice) employed at month-end",1122.0
+FTE,DE,STD,Group standard,"Contract hours / local full-time hours, month-end",1067.2
+Turnover rate,DE,STD,Group standard,All exits in 12 months / average month-end headcount,0.0741292051205716
+Absence rate,DE,STD,Group standard,Sickness and accident days / scheduled working days,0.0732448728403591
+Time in grade,DE,STD,Group standard,Mean years since the current grade started,3.2998914438502673
+Headcount,DE,DE,Germany definition,Leaves out apprentices and parental leave,1114.0
+FTE,DE,DE,Germany definition,Leaves out parental leave,1062.4
+Turnover rate,DE,DE,Germany definition,Resignations only,0.03393867222387615
+Absence rate,DE,DE,Germany definition,Divides by calendar days,0.05079936360407737
+Time in grade,DE,DE,Germany definition,Years since hire,10.583955267129562
+Headcount,DE,FR,France definition,Adds contingent workers,1168.0
+FTE,DE,FR,France definition,Adds contingent workers,1111.6
+Turnover rate,DE,FR,France definition,(Hires + exits) / 2 / opening headcount,0.075
+Absence rate,DE,FR,France definition,Adds parental and other paid leave,0.07947871574677617
+Time in grade,DE,FR,France definition,Median instead of mean,2.8884
+Headcount,DE,PL,Poland definition,Counts everyone employed at any time in the month,1127.0
+FTE,DE,PL,Poland definition,Counts every contract as 1.0,1122.0
+Turnover rate,DE,PL,Poland definition,Adds contingent assignments ending / closing headcount,0.09417808219178082
+Absence rate,DE,PL,Poland definition,Short-term sickness only,0.04479392532219622
+Time in grade,DE,PL,Poland definition,Completed full years only,2.8324420677361855
+Headcount,DE,ES,Spain definition,12-month average instead of month-end,1119.6666666666667
+FTE,DE,ES,Spain definition,Divides by 40 hours in every country,1000.5
+Turnover rate,DE,ES,Spain definition,Leaves out retirements and contract ends,0.056199821587867974
+Absence rate,DE,ES,Spain definition,Divides by a flat 220 days per head,0.08018214295380117
+Time in grade,DE,ES,Spain definition,Leaves out the first year in grade,3.9967148888888895
+Headcount,DE,NL,Netherlands definition,Leaves out contracts below 0.6 FTE,1068.0
+FTE,DE,NL,Netherlands definition,12-month average instead of month-end,1065.2166666666667
+Turnover rate,DE,NL,Netherlands definition,FTE-weighted exits / average FTE,0.0734122948382958
+Absence rate,DE,NL,Netherlands definition,"Leaves out accidents, ignores part-time in the denominator",0.06929356933943459
+Time in grade,DE,NL,Netherlands definition,Leaves out contracts below 0.6 FTE,3.2860290262172285
+Headcount,FR,STD,Group standard,"Own employees (permanent, fixed-term, apprentice) employed at month-end",501.0
+FTE,FR,STD,Group standard,"Contract hours / local full-time hours, month-end",479.8
+Turnover rate,FR,STD,Group standard,All exits in 12 months / average month-end headcount,0.12139303482587065
+Absence rate,FR,STD,Group standard,Sickness and accident days / scheduled working days,0.058350983034892924
+Time in grade,FR,STD,Group standard,Mean years since the current grade started,3.276536127744511
+Headcount,FR,DE,Germany definition,Leaves out apprentices and parental leave,496.0
+FTE,FR,DE,Germany definition,Leaves out parental leave,478.8
+Turnover rate,FR,DE,Germany definition,Resignations only,0.09353233830845771
+Absence rate,FR,DE,Germany definition,Divides by calendar days,0.04033374947745001
+Time in grade,FR,DE,Germany definition,Years since hire,9.178133807675547
+Headcount,FR,FR,France definition,Adds contingent workers,522.0
+FTE,FR,FR,France definition,Adds contingent workers,499.6
+Turnover rate,FR,FR,France definition,(Hires + exits) / 2 / opening headcount,0.11805555555555555
+Absence rate,FR,FR,France definition,Adds parental and other paid leave,0.06683435940223052
+Time in grade,FR,FR,France definition,Median instead of mean,2.9733
+Headcount,FR,PL,Poland definition,Counts everyone employed at any time in the month,509.0
+FTE,FR,PL,Poland definition,Counts every contract as 1.0,501.0
+Turnover rate,FR,PL,Poland definition,Adds contingent assignments ending / closing headcount,0.15517241379310345
+Absence rate,FR,PL,Poland definition,Short-term sickness only,0.03656656117987226
+Time in grade,FR,PL,Poland definition,Completed full years only,2.806387225548902
+Headcount,FR,ES,Spain definition,12-month average instead of month-end,502.5
+FTE,FR,ES,Spain definition,Divides by 40 hours in every country,419.825
+Turnover rate,FR,ES,Spain definition,Leaves out retirements and contract ends,0.1054726368159204
+Absence rate,FR,ES,Spain definition,Divides by a flat 220 days per head,0.06414744459520579
+Time in grade,FR,ES,Spain definition,Leaves out the first year in grade,3.996213784461153
+Headcount,FR,NL,Netherlands definition,Leaves out contracts below 0.6 FTE,477.0
+FTE,FR,NL,Netherlands definition,12-month average instead of month-end,481.7
+Turnover rate,FR,NL,Netherlands definition,FTE-weighted exits / average FTE,0.1228980693377621
+Absence rate,FR,NL,Netherlands definition,"Leaves out accidents, ignores part-time in the denominator",0.05576634850516684
+Time in grade,FR,NL,Netherlands definition,Leaves out contracts below 0.6 FTE,3.279233962264151
+Headcount,PL,STD,Group standard,"Own employees (permanent, fixed-term, apprentice) employed at month-end",627.0
+FTE,PL,STD,Group standard,"Contract hours / local full-time hours, month-end",590.8999999999999
+Turnover rate,PL,STD,Group standard,All exits in 12 months / average month-end headcount,0.18639528655597212
+Absence rate,PL,STD,Group standard,Sickness and accident days / scheduled working days,0.03771001883643639
+Time in grade,PL,STD,Group standard,Mean years since the current grade started,2.6445371610845294
+Headcount,PL,DE,Germany definition,Leaves out apprentices and parental leave,612.0
+FTE,PL,DE,Germany definition,Leaves out parental leave,585.7
+Turnover rate,PL,DE,Germany definition,Resignations only,0.16229244777718263
+Absence rate,PL,DE,Germany definition,Divides by calendar days,0.02606709976962429
+Time in grade,PL,DE,Germany definition,Years since hire,6.657662761845189
+Headcount,PL,FR,France definition,Adds contingent workers,650.0
+FTE,PL,FR,France definition,Adds contingent workers,613.0
+Turnover rate,PL,FR,France definition,(Hires + exits) / 2 / opening headcount,0.19724025974025974
+Absence rate,PL,FR,France definition,Adds parental and other paid leave,0.04739163646015476
+Time in grade,PL,FR,France definition,Median instead of mean,2.0808
+Headcount,PL,PL,Poland definition,Counts everyone employed at any time in the month,635.0
+FTE,PL,PL,Poland definition,Counts every contract as 1.0,627.0
+Turnover rate,PL,PL,Poland definition,Adds contingent assignments ending / closing headcount,0.2076923076923077
+Absence rate,PL,PL,Poland definition,Short-term sickness only,0.025701706220481537
+Time in grade,PL,PL,Poland definition,Completed full years only,2.1706539074960127
+Headcount,PL,ES,Spain definition,12-month average instead of month-end,622.3333333333334
+FTE,PL,ES,Spain definition,Divides by 40 hours in every country,590.8999999999999
+Turnover rate,PL,ES,Spain definition,Leaves out retirements and contract ends,0.1834271922767498
+Absence rate,PL,ES,Spain definition,Divides by a flat 220 days per head,0.04078127282465793
+Time in grade,PL,ES,Spain definition,Leaves out the first year in grade,3.589009425287356
+Headcount,PL,NL,Netherlands definition,Leaves out contracts below 0.6 FTE,600.0
+FTE,PL,NL,Netherlands definition,12-month average instead of month-end,586.8416666666667
+Turnover rate,PL,NL,Netherlands definition,FTE-weighted exits / average FTE,0.18591045284787205
+Absence rate,PL,NL,Netherlands definition,"Leaves out accidents, ignores part-time in the denominator",0.035280216070222824
+Time in grade,PL,NL,Netherlands definition,Leaves out contracts below 0.6 FTE,2.6566098333333334
+Headcount,ES,STD,Group standard,"Own employees (permanent, fixed-term, apprentice) employed at month-end",424.0
+FTE,ES,STD,Group standard,"Contract hours / local full-time hours, month-end",404.5
+Turnover rate,ES,STD,Group standard,All exits in 12 months / average month-end headcount,0.07747994521620034
+Absence rate,ES,STD,Group standard,Sickness and accident days / scheduled working days,0.05908565945534987
+Time in grade,ES,STD,Group standard,Mean years since the current grade started,3.409341273584906
+Headcount,ES,DE,Germany definition,Leaves out apprentices and parental leave,419.0
+FTE,ES,DE,Germany definition,Leaves out parental leave,402.7
+Turnover rate,ES,DE,Germany definition,Resignations only,0.058696928194091176
+Absence rate,ES,DE,Germany definition,Divides by calendar days,0.04117171619588215
+Time in grade,ES,DE,Germany definition,Years since hire,9.886030503790373
+Headcount,ES,FR,France definition,Adds contingent workers,438.0
+FTE,ES,FR,France definition,Adds contingent workers,418.00000000000006
+Turnover rate,ES,FR,France definition,(Hires + exits) / 2 / opening headcount,0.07242990654205607
+Absence rate,ES,FR,France definition,Adds parental and other paid leave,0.06493764013317367
+Time in grade,ES,FR,France definition,Median instead of mean,3.15815
+Headcount,ES,PL,Poland definition,Counts everyone employed at any time in the month,429.0
+FTE,ES,PL,Poland definition,Counts every contract as 1.0,424.0
+Turnover rate,ES,PL,Poland definition,Adds contingent assignments ending / closing headcount,0.1095890410958904
+Absence rate,ES,PL,Poland definition,Short-term sickness only,0.03668853340658788
+Time in grade,ES,PL,Poland definition,Completed full years only,2.922169811320755
+Headcount,ES,ES,Spain definition,12-month average instead of month-end,425.9166666666667
+FTE,ES,ES,Spain definition,Divides by 40 hours in every country,404.5
+Turnover rate,ES,ES,Spain definition,Leaves out retirements and contract ends,0.07746478873239436
+Absence rate,ES,ES,Spain definition,Divides by a flat 220 days per head,0.06519094288611017
+Time in grade,ES,ES,Spain definition,Leaves out the first year in grade,4.014592613636363
+Headcount,ES,NL,Netherlands definition,Leaves out contracts below 0.6 FTE,405.0
+FTE,ES,NL,Netherlands definition,12-month average instead of month-end,406.48333333333335
+Turnover rate,ES,NL,Netherlands definition,FTE-weighted exits / average FTE,0.0794620525646808
+Absence rate,ES,NL,Netherlands definition,"Leaves out accidents, ignores part-time in the denominator",0.05589870005170249
+Time in grade,ES,NL,Netherlands definition,Leaves out contracts below 0.6 FTE,3.4126197530864193
+Headcount,NL,STD,Group standard,"Own employees (permanent, fixed-term, apprentice) employed at month-end",289.0
+FTE,NL,STD,Group standard,"Contract hours / local full-time hours, month-end",248.0
+Turnover rate,NL,STD,Group standard,All exits in 12 months / average month-end headcount,0.11562043795620437
+Absence rate,NL,STD,Group standard,Sickness and accident days / scheduled working days,0.052467430685818536
+Time in grade,NL,STD,Group standard,Mean years since the current grade started,2.8474667820069204
+Headcount,NL,DE,Germany definition,Leaves out apprentices and parental leave,286.0
+FTE,NL,DE,Germany definition,Leaves out parental leave,248.0
+Turnover rate,NL,DE,Germany definition,Resignations only,0.0875912408759124
+Absence rate,NL,DE,Germany definition,Divides by calendar days,0.036351649635523814
+Time in grade,NL,DE,Germany definition,Years since hire,8.831245603688995
+Headcount,NL,FR,France definition,Adds contingent workers,303.0
+FTE,NL,FR,France definition,Adds contingent workers,259.8
+Turnover rate,NL,FR,France definition,(Hires + exits) / 2 / opening headcount,0.12943262411347517
+Absence rate,NL,FR,France definition,Adds parental and other paid leave,0.05831320502608115
+Time in grade,NL,FR,France definition,Median instead of mean,2.308
+Headcount,NL,PL,Poland definition,Counts everyone employed at any time in the month,289.0
+FTE,NL,PL,Poland definition,Counts every contract as 1.0,289.0
+Turnover rate,NL,PL,Poland definition,Adds contingent assignments ending / closing headcount,0.1419141914191419
+Absence rate,NL,PL,Poland definition,Short-term sickness only,0.03325185651514762
+Time in grade,NL,PL,Poland definition,Completed full years only,2.370242214532872
+Headcount,NL,ES,Spain definition,12-month average instead of month-end,285.4166666666667
+FTE,NL,ES,Spain definition,Divides by 40 hours in every country,235.60000000000002
+Turnover rate,NL,ES,Spain definition,Leaves out retirements and contract ends,0.10507880910683012
+Absence rate,NL,ES,Spain definition,Divides by a flat 220 days per head,0.05202919708029197
+Time in grade,NL,ES,Spain definition,Leaves out the first year in grade,3.692526168224299
+Headcount,NL,NL,Netherlands definition,Leaves out contracts below 0.6 FTE,249.0
+FTE,NL,NL,Netherlands definition,12-month average instead of month-end,246.225
+Turnover rate,NL,NL,Netherlands definition,FTE-weighted exits / average FTE,0.11859071987003757
+Absence rate,NL,NL,Netherlands definition,"Leaves out accidents, ignores part-time in the denominator",0.045235883714804595
+Time in grade,NL,NL,Netherlands definition,Leaves out contracts below 0.6 FTE,2.792660642570281

@@ -1,0 +1,6 @@
+/// Folder that holds the project's data directory. Change it before a refresh.
+expression DataFolder = "C:\Users\Public\hr-workforce-analytics\data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 15f538c2-33f2-483a-ac45-95feb4cd8eea
+
+	annotation PBI_ResultType = Text
+

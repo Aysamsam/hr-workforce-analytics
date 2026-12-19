@@ -1,0 +1,213 @@
+table _Measures
+	lineageTag: 22bd0f52-7a64-4005-a673-5bf2bda6a081
+
+	/// Own employees (permanent, fixed-term, apprentice) employed at month-end. Contingent workers are not counted.
+	measure Headcount = VAR m = MAX(dim_month[month_index]) RETURN CALCULATE(SUM(fact_employee_month[headcount]), REMOVEFILTERS(dim_month), dim_month[month_index] = m)
+		formatString: #,0
+		displayFolder: 1 KPIs
+		lineageTag: e2a4f38d-9bb8-4bc6-a31e-ae1fb4a8837c
+
+	/// Sum of contract hours divided by local full-time hours, for everyone in Headcount.
+	measure FTE = VAR m = MAX(dim_month[month_index]) RETURN CALCULATE(SUM(fact_employee_month[fte_closing]), REMOVEFILTERS(dim_month), dim_month[month_index] = m)
+		formatString: #,0.0
+		displayFolder: 1 KPIs
+		lineageTag: 2ceb2fda-d454-4861-b131-5f9bb403be2d
+
+	/// Average of the last 12 month-end headcounts.
+	measure 'Average headcount 12M' = DIVIDE(VAR m = MAX(dim_month[month_index]) RETURN IF(m >= 12, CALCULATE(SUM(fact_employee_month[headcount]), REMOVEFILTERS(dim_month), dim_month[month_index] > m - 12 && dim_month[month_index] <= m)), 12)
+		formatString: #,0.0
+		displayFolder: 1 KPIs
+		lineageTag: f2c56830-262c-43fc-80de-3fdc2561c4b5
+
+	/// All employees whose last day was in the last 12 months, whatever the reason.
+	measure 'Exits 12M' = VAR m = MAX(dim_month[month_index]) RETURN IF(m >= 12, CALCULATE(SUM(fact_employee_month[exits]), REMOVEFILTERS(dim_month), dim_month[month_index] > m - 12 && dim_month[month_index] <= m))
+		formatString: #,0
+		displayFolder: 1 KPIs
+		lineageTag: 4d7e8a03-5266-4a33-beb0-132b38bbd9e3
+
+	/// Employees hired in the last 12 months.
+	measure 'Hires 12M' = VAR m = MAX(dim_month[month_index]) RETURN IF(m >= 12, CALCULATE(SUM(fact_employee_month[hires]), REMOVEFILTERS(dim_month), dim_month[month_index] > m - 12 && dim_month[month_index] <= m))
+		formatString: #,0
+		displayFolder: 1 KPIs
+		lineageTag: 5ac30e67-1bd8-48b4-a2c0-1d88bc49bd57
+
+	/// All exits in the last 12 months divided by average month-end headcount. Blank for groups under 10 people.
+	measure 'Turnover rate' = IF([Average headcount 12M] >= 10, DIVIDE([Exits 12M], [Average headcount 12M]))
+		formatString: 0.0%
+		displayFolder: 1 KPIs
+		lineageTag: f64eeeb3-8083-4a73-8ba0-49336efb6782
+
+	/// Resignations only, same denominator as Turnover rate.
+	measure 'Voluntary turnover rate' = IF([Average headcount 12M] >= 10, DIVIDE(VAR m = MAX(dim_month[month_index]) RETURN IF(m >= 12, CALCULATE(SUM(fact_employee_month[voluntary_exits]), REMOVEFILTERS(dim_month), dim_month[month_index] > m - 12 && dim_month[month_index] <= m)), [Average headcount 12M]))
+		formatString: 0.0%
+		displayFolder: 1 KPIs
+		lineageTag: 345c194b-1000-4cfb-b483-8333147964d3
+
+	/// Sickness and accident days divided by scheduled working days, last 12 months. Blank for groups under 10 people, because this is health data.
+	measure 'Absence rate' =
+			VAR s = VAR m = MAX(dim_month[month_index]) RETURN IF(m >= 12, CALCULATE(SUM(fact_employee_month[sick_days]), REMOVEFILTERS(dim_month), dim_month[month_index] > m - 12 && dim_month[month_index] <= m))
+			VAR d = VAR m = MAX(dim_month[month_index]) RETURN IF(m >= 12, CALCULATE(SUM(fact_employee_month[scheduled_days]), REMOVEFILTERS(dim_month), dim_month[month_index] > m - 12 && dim_month[month_index] <= m))
+			RETURN IF([Average headcount 12M] >= 10, DIVIDE(s, d))
+		formatString: 0.0%
+		displayFolder: 1 KPIs
+		lineageTag: a8d9a188-af1e-461a-bec0-1c6b20088d37
+
+	/// Mean years since the current grade started, for everyone in Headcount.
+	measure 'Time in grade (years)' = DIVIDE(VAR m = MAX(dim_month[month_index]) RETURN CALCULATE(SUM(fact_employee_month[tig_closing]), REMOVEFILTERS(dim_month), dim_month[month_index] = m), [Headcount])
+		formatString: 0.0
+		displayFolder: 1 KPIs
+		lineageTag: 4734b653-0edb-4bc0-8a1d-6b92999151ba
+
+	/// Value of one KPI under one definition, for the selected country or the group.
+	measure 'KPI value' =
+			VAR groupVisible = NOT ISEMPTY(FILTER(ALL(kpi_variants), kpi_variants[country_code] = "GROUP"))
+			VAR c = SELECTEDVALUE(dim_country[country_code], IF(groupVisible, "GROUP", MAX(dim_country[country_code])))
+			RETURN CALCULATE(SUM(kpi_variants[value]), REMOVEFILTERS(dim_country), kpi_variants[country_code] = c)
+		formatString: #,0.0
+		displayFolder: 2 Governance
+		lineageTag: 1981744d-e1bd-4c08-8079-28c3846f55d0
+
+	/// KPI value in its own unit.
+	measure 'KPI value text' =
+			VAR v = [KPI value]
+			RETURN IF(NOT ISBLANK(v), SWITCH(SELECTEDVALUE(kpi_variants[kpi]), "Headcount", FORMAT(v, "#,0"), "FTE", FORMAT(v, "#,0"), "Time in grade", FORMAT(v, "0.0") & " yrs", FORMAT(v, "0.0%")))
+		displayFolder: 2 Governance
+		lineageTag: e2928662-4d57-43a3-9d5a-836de964c043
+
+	/// How far a local definition moves the KPI from the group standard.
+	measure 'Difference to standard' =
+			VAR groupVisible = NOT ISEMPTY(FILTER(ALL(kpi_variants), kpi_variants[country_code] = "GROUP"))
+			VAR c = SELECTEDVALUE(dim_country[country_code], IF(groupVisible, "GROUP", MAX(dim_country[country_code])))
+			VAR std = CALCULATE(SUM(kpi_variants[value]), REMOVEFILTERS(dim_country), REMOVEFILTERS(kpi_variants[definition], kpi_variants[rule], kpi_variants[definition_id]), kpi_variants[country_code] = c, kpi_variants[definition_id] = "STD")
+			VAR v = [KPI value]
+			RETURN IF(HASONEVALUE(kpi_variants[kpi]) && NOT ISBLANK(v), DIVIDE(v - std, std))
+		formatString: +0%;-0%;0%
+		displayFolder: 2 Governance
+		lineageTag: 3e7485f4-559f-4399-86b0-ea425b049323
+
+	/// Data-quality issues found by all rules.
+	measure 'Issues found' = SUM(dq_scorecard[issues_found])
+		formatString: #,0
+		displayFolder: 3 Data quality
+		lineageTag: 8ce8263a-8211-4e64-9664-1fde7a833ae3
+
+	/// Issues repaired by a rule, with proof from another field.
+	measure 'Issues fixed' = SUM(dq_scorecard[issues_fixed])
+		formatString: #,0
+		displayFolder: 3 Data quality
+		lineageTag: a074ca33-51b3-46d8-9bd7-620beedd1073
+
+	/// Issues that need a decision from local HR.
+	measure 'Issues open' = SUM(dq_scorecard[issues_open])
+		formatString: #,0
+		displayFolder: 3 Data quality
+		lineageTag: f31ade5b-7add-44e3-aa65-cbee8acc0874
+
+	/// Distinct employees in the raw extract, leavers and contingent workers included.
+	measure 'Employees in file' = CALCULATE(SUM(dq_scorecard[records_checked]), dq_scorecard[rule_id] = "U1") - CALCULATE(SUM(dq_scorecard[issues_found]), dq_scorecard[rule_id] IN {"U1", "U2"})
+		formatString: #,0
+		displayFolder: 3 Data quality
+		lineageTag: 5478a3ec-88d9-4d79-90f6-9ce533c83b99
+
+	/// Share of employees without any issue in the raw extract.
+	measure 'Error-free employees before' = 1 - DIVIDE(DISTINCTCOUNT(dq_issue_log[employee_id]), [Employees in file])
+		formatString: 0.0%
+		displayFolder: 3 Data quality
+		lineageTag: c271f2fc-7dd6-4aac-8d10-a6f87a182b31
+
+	/// Share of employees without an open issue after cleaning.
+	measure 'Error-free employees after' = 1 - DIVIDE(CALCULATE(DISTINCTCOUNT(dq_issue_log[employee_id]), dq_issue_log[status] = "Open"), [Employees in file])
+		formatString: 0.0%
+		displayFolder: 3 Data quality
+		lineageTag: 699eb14e-c6e2-4e1a-b65b-a670b6946cf8
+
+	/// Own employees at 30 November 2026.
+	measure 'Headcount today' = SUM(forecast_base[headcount_now])
+		formatString: #,0
+		displayFolder: 4 Planning
+		lineageTag: 261c1f06-f4b0-4599-9bb8-7a46acbfc1b8
+
+	/// Today's staff still employed after retirements and attrition.
+	measure 'Staff remaining' =
+			VAR t = MAX(forecast_year[t])
+			VAR pts = SELECTEDVALUE('Attrition change'[Attrition change], 0) / 100
+			RETURN SUMX(forecast_base, VAR a = MAX(0, forecast_base[attrition_rate] + pts) VAR r = SWITCH(t, 0, 0, 1, forecast_base[retire_by_y1], 2, forecast_base[retire_by_y2], 3, forecast_base[retire_by_y3]) RETURN (forecast_base[headcount_now] - r) * (1 - a) ^ t)
+		formatString: #,0
+		displayFolder: 4 Planning
+		lineageTag: 38abe6d7-d6ef-4b5d-ac38-bb6607a4283f
+
+	/// Future hires still employed. Hiring level 100% repeats the last 12 months.
+	measure 'New hires remaining' =
+			VAR t = MAX(forecast_year[t])
+			VAR pts = SELECTEDVALUE('Attrition change'[Attrition change], 0) / 100
+			VAR hiring = SELECTEDVALUE('Hiring level'[Hiring level], 100) / 100
+			RETURN SUMX(forecast_base, VAR a = MAX(0, forecast_base[attrition_rate] + pts) RETURN forecast_base[hires_per_year] * hiring * SWITCH(t, 0, 0, 1, (1 - a) ^ 0.5, 2, (1 - a) ^ 1.5 + (1 - a) ^ 0.5, 3, (1 - a) ^ 2.5 + (1 - a) ^ 1.5 + (1 - a) ^ 0.5))
+		formatString: #,0
+		displayFolder: 4 Planning
+		lineageTag: 7ca1ec60-647c-434d-938c-80e87fe3c0a9
+
+	/// Staff remaining plus new hires remaining.
+	measure 'Available headcount' = [Staff remaining] + [New hires remaining]
+		formatString: #,0
+		displayFolder: 4 Planning
+		lineageTag: 353184a0-6f38-4145-97f9-d74eb23791d8
+
+	/// Headcount the business plan asks for.
+	measure 'Needed headcount' =
+			VAR t = MAX(forecast_year[t])
+			RETURN SUMX(forecast_base, forecast_base[headcount_now] * (1 + forecast_base[demand_growth]) ^ t)
+		formatString: #,0
+		displayFolder: 4 Planning
+		lineageTag: 3875d830-c4d7-4759-aacf-f1ea76464b19
+
+	/// Positive = people missing. Negative = more people than the plan needs.
+	measure 'Headcount gap' = [Needed headcount] - [Available headcount]
+		formatString: +#,0;-#,0;0
+		displayFolder: 4 Planning
+		lineageTag: d3bac562-abef-496f-89ba-a078565d20c0
+
+	/// Change in yearly hires, on top of the chosen hiring level, that closes the gap.
+	measure 'Extra hires per year' =
+			VAR t = MAX(forecast_year[t])
+			VAR pts = SELECTEDVALUE('Attrition change'[Attrition change], 0) / 100
+			VAR keep = DIVIDE(SUMX(forecast_base, VAR a = MAX(0, forecast_base[attrition_rate] + pts) RETURN forecast_base[headcount_now] * SWITCH(t, 0, 0, 1, (1 - a) ^ 0.5, 2, (1 - a) ^ 1.5 + (1 - a) ^ 0.5, 3, (1 - a) ^ 2.5 + (1 - a) ^ 1.5 + (1 - a) ^ 0.5)), [Headcount today])
+			RETURN DIVIDE([Headcount gap], keep)
+		formatString: +#,0;-#,0;0
+		displayFolder: 4 Planning
+		lineageTag: 98cb3d02-d6cf-40ee-ad11-24b59375b6b0
+
+	/// Staff who reach the planning retirement age by November 2029.
+	measure 'Retirements by 2029' = SUM(forecast_base[retire_by_y3])
+		formatString: #,0
+		displayFolder: 4 Planning
+		lineageTag: c3dcef7c-45da-40d3-94d1-1f4b3f560626
+
+	/// Yearly attrition without retirements, after the what-if change.
+	measure 'Planned attrition rate' =
+			VAR pts = SELECTEDVALUE('Attrition change'[Attrition change], 0) / 100
+			RETURN DIVIDE(SUMX(forecast_base, forecast_base[headcount_now] * MAX(0, forecast_base[attrition_rate] + pts)), [Headcount today])
+		formatString: 0.0%
+		displayFolder: 4 Planning
+		lineageTag: 84616dd5-b31b-44c8-ad3c-34e1b8b7189a
+
+	/// Message shown when row-level security hides the group findings.
+	measure 'Insight access' = IF(ISEMPTY(insights), "Group findings are visible to Group HR only.", "Findings for the whole group, December 2025 to November 2026")
+		displayFolder: 5 Insights
+		lineageTag: 2736173d-b2e1-4685-acc5-d5de361b2e53
+
+	/// Shows the data label and the countries the user may see.
+	measure 'Data scope' = "SYNTHETIC DATA  |  You see: " & IF(COUNTROWS(dim_country) = 5, "all countries", CONCATENATEX(VALUES(dim_country[country]), dim_country[country], ", ", dim_country[country]))
+		displayFolder: 5 Insights
+		lineageTag: db63da05-1224-4718-9a62-c17ac04015ef
+
+	column x
+		dataType: int64
+		isHidden
+		lineageTag: 6571e116-59cb-479a-9662-c716fb0ea9f4
+		summarizeBy: none
+		sourceColumn: [x]
+
+	partition _Measures = calculated
+		mode: import
+		source = DATATABLE("x", INTEGER, {{1}})
+

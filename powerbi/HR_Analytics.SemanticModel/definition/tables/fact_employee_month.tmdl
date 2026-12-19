@@ -1,0 +1,126 @@
+table fact_employee_month
+	lineageTag: 0a66a545-e12d-4897-8e78-1399d6657bdc
+
+	column employee_id
+		dataType: string
+		isHidden
+		lineageTag: 87532e39-e138-4c5a-855e-29a060d382b3
+		summarizeBy: none
+		sourceColumn: employee_id
+
+	column month_end
+		dataType: dateTime
+		isHidden
+		formatString: dd/MM/yyyy
+		lineageTag: 86e091f9-0c08-4511-8a04-53a2ce0b6108
+		summarizeBy: none
+		sourceColumn: month_end
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column headcount
+		dataType: int64
+		isHidden
+		lineageTag: bc5c809f-368b-406e-a01f-343905f80242
+		summarizeBy: none
+		sourceColumn: headcount
+
+	column fte_closing
+		dataType: double
+		isHidden
+		lineageTag: 90737edc-3e29-4684-a371-d147b2cbf010
+		summarizeBy: none
+		sourceColumn: fte_closing
+
+	column hires
+		dataType: int64
+		isHidden
+		lineageTag: 2cd2dc52-a2d8-468e-80fd-6b1025c995d3
+		summarizeBy: none
+		sourceColumn: hires
+
+	column exits
+		dataType: int64
+		isHidden
+		lineageTag: 29200386-132e-4fdd-914b-6c38dbd04144
+		summarizeBy: none
+		sourceColumn: exits
+
+	column voluntary_exits
+		dataType: int64
+		isHidden
+		lineageTag: c0a44c89-b18b-4bf7-8b13-4d2cf7fac1ba
+		summarizeBy: none
+		sourceColumn: voluntary_exits
+
+	column exit_reason
+		dataType: string
+		lineageTag: 0fa43d03-f412-4991-9ead-687163d336b0
+		summarizeBy: none
+		sourceColumn: exit_reason
+
+	column scheduled_days
+		dataType: double
+		isHidden
+		lineageTag: 213a1922-dfd0-4c16-a6a3-6a57fc11731e
+		summarizeBy: none
+		sourceColumn: scheduled_days
+
+	column sick_days
+		dataType: double
+		isHidden
+		lineageTag: ca5b58e9-f583-4b93-8029-7cba5d30698c
+		summarizeBy: none
+		sourceColumn: sick_days
+
+	column sick_short
+		dataType: double
+		isHidden
+		lineageTag: 10fbdd02-aba4-4f28-8a83-8cd68bccec44
+		summarizeBy: none
+		sourceColumn: sick_short
+
+	column sick_long
+		dataType: double
+		isHidden
+		lineageTag: bb042362-e2aa-468d-affc-d429fa3df6ed
+		summarizeBy: none
+		sourceColumn: sick_long
+
+	column work_accident
+		dataType: double
+		isHidden
+		lineageTag: 5274cd0b-bfb7-42e8-97f4-ed3976f6943e
+		summarizeBy: none
+		sourceColumn: work_accident
+
+	column tig_closing
+		dataType: double
+		isHidden
+		lineageTag: 0342ce8b-cebb-4e57-80ad-3ac20cadc77c
+		summarizeBy: none
+		sourceColumn: tig_closing
+
+	column tig_band
+		dataType: string
+		lineageTag: 2a4c1f38-f0fb-471b-9235-bc6db8b9e3a1
+		summarizeBy: none
+		sourceColumn: tig_band
+
+	column tenure_band
+		dataType: string
+		lineageTag: 8dec3090-7a03-4756-bd95-92e81b01a6b1
+		summarizeBy: none
+		sourceColumn: tenure_band
+
+	partition fact_employee_month = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\clean\fact_employee_month.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Columns = Table.SelectColumns(Headers, {"employee_id", "month_end", "headcount", "fte_closing", "hires", "exits", "voluntary_exits", "exit_reason", "scheduled_days", "sick_days", "sick_short", "sick_long", "work_accident", "tig_closing", "tig_band", "tenure_band"}),
+				    Typed = Table.TransformColumnTypes(Columns, {{"employee_id", type text}, {"month_end", type date}, {"headcount", Int64.Type}, {"fte_closing", type number}, {"hires", Int64.Type}, {"exits", Int64.Type}, {"voluntary_exits", Int64.Type}, {"exit_reason", type text}, {"scheduled_days", type number}, {"sick_days", type number}, {"sick_short", type number}, {"sick_long", type number}, {"work_accident", type number}, {"tig_closing", type number}, {"tig_band", type text}, {"tenure_band", type text}}, "en-US")
+				in
+				    Typed
+

@@ -1,0 +1,70 @@
+table dim_employee
+	lineageTag: 126aff30-9f2d-46b4-bd96-4e0cd63d0270
+
+	column employee_id
+		dataType: string
+		lineageTag: e848828c-e164-4eac-92e6-6bd7407b610f
+		summarizeBy: none
+		sourceColumn: employee_id
+
+	column country_code
+		dataType: string
+		isHidden
+		lineageTag: 961d586a-50f0-44ef-8fa4-decd60d41be6
+		summarizeBy: none
+		sourceColumn: country_code
+
+	column location
+		dataType: string
+		lineageTag: f8dfdc8c-8ffc-44f6-819a-92d782386fed
+		summarizeBy: none
+		sourceColumn: location
+
+	column org_unit
+		dataType: string
+		lineageTag: 3726ef28-925f-41e3-ba9e-b42ae390f9f7
+		summarizeBy: none
+		sourceColumn: org_unit
+
+	column job_family
+		dataType: string
+		isHidden
+		lineageTag: 5a6275c0-ef19-4859-9d2a-47c035b24ebe
+		summarizeBy: none
+		sourceColumn: job_family
+
+	column grade
+		dataType: string
+		lineageTag: cec5076b-016a-432e-9013-e98e68c02dc8
+		summarizeBy: none
+		sourceColumn: grade
+
+	column gender
+		dataType: string
+		lineageTag: ee370454-3d98-4c4c-b933-9195c24cfc67
+		summarizeBy: none
+		sourceColumn: gender
+
+	column age_band
+		dataType: string
+		lineageTag: a0255605-caea-469f-804d-794bb01876ec
+		summarizeBy: none
+		sourceColumn: age_band
+
+	column employment_type
+		dataType: string
+		lineageTag: 3b4b6803-4912-41d2-80c4-71bae8d8ce52
+		summarizeBy: none
+		sourceColumn: employment_type
+
+	partition dim_employee = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\clean\dim_employee.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Columns = Table.SelectColumns(Headers, {"employee_id", "country_code", "location", "org_unit", "job_family", "grade", "gender", "age_band", "employment_type"}),
+				    Typed = Table.TransformColumnTypes(Columns, {{"employee_id", type text}, {"country_code", type text}, {"location", type text}, {"org_unit", type text}, {"job_family", type text}, {"grade", type text}, {"gender", type text}, {"age_band", type text}, {"employment_type", type text}}, "en-US")
+				in
+				    Typed
+

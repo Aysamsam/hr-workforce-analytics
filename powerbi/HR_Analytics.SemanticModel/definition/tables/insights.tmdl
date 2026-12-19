@@ -1,0 +1,44 @@
+table insights
+	lineageTag: d382cad2-1d26-4575-8011-e9635d041b12
+
+	column insight_no
+		dataType: int64
+		lineageTag: c82e8a2a-d2cb-4fdb-8384-83cfa5715dff
+		summarizeBy: none
+		sourceColumn: insight_no
+
+	column topic
+		dataType: string
+		lineageTag: b521ab5b-91e8-42d5-a51e-b5089a6c8bff
+		summarizeBy: none
+		sourceColumn: topic
+
+	column headline
+		dataType: string
+		lineageTag: c6b46aec-1743-4f19-9240-d5a70be9e28e
+		summarizeBy: none
+		sourceColumn: headline
+
+	column evidence
+		dataType: string
+		lineageTag: 2437abbb-eb95-4cc7-9ae8-a1456509a6c6
+		summarizeBy: none
+		sourceColumn: evidence
+
+	column recommendation
+		dataType: string
+		lineageTag: 200ac72f-4578-43ea-a7ba-15ebbee9f710
+		summarizeBy: none
+		sourceColumn: recommendation
+
+	partition insights = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\clean\insights.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Columns = Table.SelectColumns(Headers, {"insight_no", "topic", "headline", "evidence", "recommendation"}),
+				    Typed = Table.TransformColumnTypes(Columns, {{"insight_no", Int64.Type}, {"topic", type text}, {"headline", type text}, {"evidence", type text}, {"recommendation", type text}}, "en-US")
+				in
+				    Typed
+

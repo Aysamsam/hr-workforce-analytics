@@ -1,0 +1,21 @@
+table forecast_year
+	lineageTag: c5334b54-27c6-4eb0-a363-dee69ed44b75
+
+	column t
+		dataType: int64
+		formatString: 0
+		lineageTag: ad8c86d6-264f-4ba6-a972-0a2ed6465b23
+		summarizeBy: none
+		sourceColumn: [t]
+
+	column Year
+		dataType: string
+		lineageTag: ef7a7e8e-f0f9-4146-bcc2-44b3572f2cce
+		summarizeBy: none
+		sourceColumn: [Year]
+		sortByColumn: t
+
+	partition forecast_year = calculated
+		mode: import
+		source = DATATABLE("t", INTEGER, "Year", STRING, {{0, "Nov 2026"}, {1, "Nov 2027"}, {2, "Nov 2028"}, {3, "Nov 2029"}})
+

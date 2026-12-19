@@ -1,0 +1,70 @@
+table forecast_base
+	lineageTag: 5ac33f5a-dea7-4721-92c6-c36a388c1870
+
+	column country_code
+		dataType: string
+		isHidden
+		lineageTag: bf622c72-209f-4d2d-9b3a-5f914994f1c5
+		summarizeBy: none
+		sourceColumn: country_code
+
+	column job_family
+		dataType: string
+		isHidden
+		lineageTag: f02771d9-4748-4dc6-af98-5a6da54de422
+		summarizeBy: none
+		sourceColumn: job_family
+
+	column headcount_now
+		dataType: int64
+		lineageTag: 3bef2057-30f7-49e9-a00f-ea98f2618057
+		summarizeBy: none
+		sourceColumn: headcount_now
+
+	column retire_by_y1
+		dataType: double
+		lineageTag: 00e89d05-c96c-4529-99df-103cb71dcc88
+		summarizeBy: none
+		sourceColumn: retire_by_y1
+
+	column retire_by_y2
+		dataType: double
+		lineageTag: e722edb8-3d9a-41df-9ae8-bee4d642d24a
+		summarizeBy: none
+		sourceColumn: retire_by_y2
+
+	column retire_by_y3
+		dataType: double
+		lineageTag: d68c5fef-c524-49f4-b5d5-026fef9bef59
+		summarizeBy: none
+		sourceColumn: retire_by_y3
+
+	column attrition_rate
+		dataType: double
+		lineageTag: bbe27a59-4988-48f5-ae04-7cbf62a2f9b8
+		summarizeBy: none
+		sourceColumn: attrition_rate
+
+	column hires_per_year
+		dataType: double
+		lineageTag: ffbb15f5-2954-4c56-8cc3-e5352e3b92a8
+		summarizeBy: none
+		sourceColumn: hires_per_year
+
+	column demand_growth
+		dataType: double
+		lineageTag: 4bccac51-730b-42cc-b4a9-712977c13a73
+		summarizeBy: none
+		sourceColumn: demand_growth
+
+	partition forecast_base = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\clean\forecast_base.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Columns = Table.SelectColumns(Headers, {"country_code", "job_family", "headcount_now", "retire_by_y1", "retire_by_y2", "retire_by_y3", "attrition_rate", "hires_per_year", "demand_growth"}),
+				    Typed = Table.TransformColumnTypes(Columns, {{"country_code", type text}, {"job_family", type text}, {"headcount_now", Int64.Type}, {"retire_by_y1", type number}, {"retire_by_y2", type number}, {"retire_by_y3", type number}, {"attrition_rate", type number}, {"hires_per_year", type number}, {"demand_growth", type number}}, "en-US")
+				in
+				    Typed
+

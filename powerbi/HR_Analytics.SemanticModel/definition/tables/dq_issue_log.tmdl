@@ -1,0 +1,51 @@
+table dq_issue_log
+	lineageTag: f2302195-38c2-4536-99b7-5974874c7e59
+
+	column rule_id
+		dataType: string
+		lineageTag: 5eabcb7a-db27-4a54-ba71-083a34801def
+		summarizeBy: none
+		sourceColumn: rule_id
+
+	column employee_id
+		dataType: string
+		lineageTag: c6df8c13-637a-4c19-8e90-6d64da2f56cc
+		summarizeBy: none
+		sourceColumn: employee_id
+
+	column country_code
+		dataType: string
+		isHidden
+		lineageTag: e32ce501-60c9-4275-9c62-83f3fca18112
+		summarizeBy: none
+		sourceColumn: country_code
+
+	column field
+		dataType: string
+		lineageTag: 28cca947-729c-41f5-82a2-7d31468fa016
+		summarizeBy: none
+		sourceColumn: field
+
+	column old_value
+		dataType: string
+		lineageTag: a95aae54-7ff1-4dd3-b86e-987a0d37df56
+		summarizeBy: none
+		sourceColumn: old_value
+
+	column status
+		dataType: string
+		lineageTag: aeeab417-0f4a-4f92-82ae-08373b8b4ef4
+		summarizeBy: none
+		sourceColumn: status
+
+	partition dq_issue_log = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\clean\dq_issue_log.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Columns = Table.SelectColumns(Headers, {"rule_id", "employee_id", "country_code", "field", "old_value", "status"}),
+				    Typed = Table.TransformColumnTypes(Columns, {{"rule_id", type text}, {"employee_id", type text}, {"country_code", type text}, {"field", type text}, {"old_value", type text}, {"status", type text}}, "en-US")
+				in
+				    Typed
+

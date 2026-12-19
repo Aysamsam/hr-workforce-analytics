@@ -1,0 +1,19 @@
+table 'Attrition change'
+	lineageTag: d726e00e-b8fe-4608-8d86-7aa036120f27
+
+	column 'Attrition change'
+		dataType: int64
+		formatString: +0" pts";-0" pts";0" pts"
+		lineageTag: 9f7699d6-d206-47b8-a2d5-7de8e7d22558
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+	partition 'Attrition change' = calculated
+		mode: import
+		source = GENERATESERIES(-5, 5, 1)
+

@@ -1,0 +1,20 @@
+table dim_job_family
+	lineageTag: c49b4877-179f-4e3d-8124-021a864567df
+
+	column job_family
+		dataType: string
+		lineageTag: 27a48776-68fd-4bc4-bbce-d2f0edb3c0de
+		summarizeBy: none
+		sourceColumn: job_family
+
+	partition dim_job_family = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\clean\dim_job_family.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Columns = Table.SelectColumns(Headers, {"job_family"}),
+				    Typed = Table.TransformColumnTypes(Columns, {{"job_family", type text}}, "en-US")
+				in
+				    Typed
+
